@@ -1,7 +1,42 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import './Hero.css';
 
+const titles = [
+  "AI Software Engineer",
+  "GenAI Engineer",
+  "Agentic AI Developer"
+];
+
 const Hero = () => {
+  const [text, setText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [loopNum, setLoopNum] = useState(0);
+  const [typingSpeed, setTypingSpeed] = useState(150);
+
+  useEffect(() => {
+    let timer = setTimeout(() => {
+      const i = loopNum % titles.length;
+      const fullText = titles[i];
+
+      setText(isDeleting ? fullText.substring(0, text.length - 1) : fullText.substring(0, text.length + 1));
+
+      if (isDeleting) {
+        setTypingSpeed(50);
+      } else {
+        setTypingSpeed(100);
+      }
+
+      if (!isDeleting && text === fullText) {
+        setTimeout(() => setIsDeleting(true), 1500);
+      } else if (isDeleting && text === '') {
+        setIsDeleting(false);
+        setLoopNum(loopNum + 1);
+      }
+    }, typingSpeed);
+
+    return () => clearTimeout(timer);
+  }, [text, isDeleting, loopNum, typingSpeed]);
+
   return (
     <section id="hero" className="hero section animate-fade-in">
       <div className="container hero-container">
@@ -10,7 +45,7 @@ const Hero = () => {
           <h1 className="hero-name">Satyam Chhabra</h1>
           
           <div className="hero-title-container">
-            <h2 className="hero-title">I'm a <span className="typing-text">GenAI Engineer</span><span className="cursor-blink">|</span></h2>
+            <h2 className="hero-title">I'm {['A', 'E', 'I', 'O', 'U'].includes(text.charAt(0)) ? 'an' : 'a'} <span className="typing-text">{text}</span><span className="cursor-blink">|</span></h2>
           </div>
           
           <p className="hero-subtitle">
