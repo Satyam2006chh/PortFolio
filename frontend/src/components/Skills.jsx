@@ -6,6 +6,7 @@ const Skills = () => {
     {
       title: 'AI / ML',
       skills: [
+        { name: 'Claude Code', customIcon: 'claude' },
         { name: 'LangChain', emoji: '🦜🔗' }, 
         { name: 'LangGraph', emoji: '🕸️' }, 
         { name: 'LangSmith', emoji: '🛡️' }, 
@@ -68,7 +69,9 @@ const Skills = () => {
               <div className="skill-tags">
                 {category.skills.map((skill, sIndex) => (
                   <div key={sIndex} className="skill-tag">
-                    {skill.devicon ? (
+                    {skill.customIcon === 'claude' ? (
+                      <img src="https://icon.horse/icon/claude.ai" alt="Claude" style={{ width: '1.25rem', height: '1.25rem', marginRight: '0.5rem', borderRadius: '4px' }} />
+                    ) : skill.devicon ? (
                       <i className={`${skill.devicon} colored`} style={{ fontSize: '1.25rem', marginRight: '0.5rem' }}></i>
                     ) : (
                       <span style={{ fontSize: '1.25rem', marginRight: '0.5rem' }}>{skill.emoji}</span>
